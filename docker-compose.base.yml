@@ -3,8 +3,10 @@ services:
     image: percona/pmm-server:${PMM_TAG}
     container_name: ${PMM_CONTAINER_NAME}
     restart: always
+    env_file:
+      - .aws.env
     ports:
-      - "${PMM_PORT}:443"
+      - "${PMM_PORT}:8443"
     environment:
       - PMM_WATCHTOWER_HOST=http://watchtower:${WATCHTOWER_PORT}
       - PMM_WATCHTOWER_TOKEN=${WATCHTOWER_TOKEN}
@@ -20,7 +22,7 @@ services:
     ports:
       - "${WATCHTOWER_PORT}:${WATCHTOWER_PORT}"
     environment:
-      - WATCHTOWER_HTTP_API=true  
+      - WATCHTOWER_HTTP_API=true
       - WATCHTOWER_HTTP_API_TOKEN=${WATCHTOWER_TOKEN}
     command: >
       --http-api-update
